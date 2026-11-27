@@ -1,0 +1,31 @@
+@model List<ChuyenMuc>
+@{
+    ViewData["Title"] = "Chuyên mục bài viết";
+    var soBai = ViewBag.SoBai as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-kg"><i class="bi bi-plus-lg"></i> Thêm chuyên mục</a>
+</div>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Thứ tự</th><th>Tên chuyên mục</th><th>Mô tả</th><th class="text-center">Số bài</th><th class="text-center">Hiển thị</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var cm in Model)
+            {
+                <tr>
+                    <td>@cm.ThuTu</td>
+                    <td class="fw-semibold">@cm.TenChuyenMuc</td>
+                    <td class="small text-secondary">@cm.MoTa</td>
+                    <td class="text-center">@(soBai.TryGetValue(cm.MaChuyenMuc, out var n) ? n : 0)</td>
+                    <td class="text-center">@(cm.HienThi ? "✔" : "–")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@cm.MaChuyenMuc" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@cm.MaChuyenMuc" method="post" class="d-inline" data-xac-nhan="Xóa chuyên mục &quot;@cm.TenChuyenMuc&quot;?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

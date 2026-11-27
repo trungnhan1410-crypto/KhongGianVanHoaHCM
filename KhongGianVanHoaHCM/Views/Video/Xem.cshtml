@@ -1,0 +1,32 @@
+@model Video
+@{
+    ViewData["Title"] = Model.TieuDe;
+    var khac = ViewBag.VideoKhac as List<Video> ?? new List<Video>();
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-dark">
+            @if (Model.MaYoutube != null)
+            {
+                <iframe src="https://www.youtube-nocookie.com/embed/@Model.MaYoutube" title="@Model.TieuDe" allowfullscreen
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            }
+        </div>
+        <h1 class="h4 font-serif text-kg mt-3">@Model.TieuDe</h1>
+        <div class="kg-meta mb-2">@Model.NgayDang.ToString("dd/MM/yyyy") · @Model.LuotXem lượt xem</div>
+        @if (!string.IsNullOrEmpty(Model.MoTa))
+        {
+            <p style="white-space:pre-line">@Model.MoTa</p>
+        }
+    </div>
+    <aside class="col-lg-4">
+        <h2 class="h6 fw-bold text-kg">Video khác</h2>
+        @foreach (var v in khac)
+        {
+            <a asp-action="Xem" asp-route-id="@v.MaVideo" class="d-flex gap-2 mb-3 text-decoration-none text-dark">
+                <img src="@YoutubeHelper.AnhThumbnail(v.MaYoutube)" alt="" style="width:120px;aspect-ratio:16/9;object-fit:cover" class="rounded" />
+                <span class="small fw-semibold">@v.TieuDe</span>
+            </a>
+        }
+    </aside>
+</div>

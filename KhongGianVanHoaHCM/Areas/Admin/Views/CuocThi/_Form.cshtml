@@ -1,0 +1,45 @@
+@model CuocThi
+<div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+<input type="hidden" asp-for="MaCuocThi" />
+<div class="mb-3">
+    <label asp-for="TenCuocThi" class="form-label fw-semibold"></label>
+    <input asp-for="TenCuocThi" class="form-control" />
+    <span asp-validation-for="TenCuocThi" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label fw-semibold"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="NgayBatDau" class="form-label fw-semibold"></label>
+        <input asp-for="NgayBatDau" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="NgayBatDau" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="NgayKetThuc" class="form-label fw-semibold"></label>
+        <input asp-for="NgayKetThuc" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="NgayKetThuc" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ThoiGianLamBai" class="form-label fw-semibold"></label>
+        <input asp-for="ThoiGianLamBai" class="form-control" />
+        <span asp-validation-for="ThoiGianLamBai" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="SoCauHoi" class="form-label fw-semibold"></label>
+        <input asp-for="SoCauHoi" class="form-control" />
+        <span asp-validation-for="SoCauHoi" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="SoLanThiToiDa" class="form-label fw-semibold"></label>
+        <input asp-for="SoLanThiToiDa" class="form-control" />
+        <span asp-validation-for="SoLanThiToiDa" class="text-danger small"></span>
+    </div>
+</div>
+<div class="form-check mb-4">
+    <input asp-for="DangMo" class="form-check-input" />
+    <label asp-for="DangMo" class="form-check-label"></label>
+</div>
+<button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>

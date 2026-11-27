@@ -1,0 +1,38 @@
+@model List<LuotThi>
+@{
+    var cuocThi = ViewBag.CuocThi as CuocThi;
+    ViewData["Title"] = "Kết quả thi";
+    var stt = 0;
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <div class="fw-bold">@(cuocThi?.TenCuocThi)</div>
+        <div class="small text-secondary">@Model.Count lượt đã nộp · Điểm trung bình @(Model.Any() ? Model.Average(l => l.Diem).ToString("0.00") : "–")</div>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Danh sách cuộc thi</a>
+</div>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>#</th><th>Thí sinh</th><th>Đơn vị</th><th>Nộp lúc</th><th class="text-center">Thời gian làm</th><th class="text-center">Số câu đúng</th><th class="text-center">Điểm</th><th></th></tr></thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="8" class="text-center text-secondary py-4">Chưa có thí sinh nộp bài.</td></tr>
+            }
+            @foreach (var l in Model)
+            {
+                stt++;
+                <tr>
+                    <td>@stt</td>
+                    <td class="fw-semibold">@(l.User?.HoTen)<div class="small text-secondary fw-normal">@(l.User?.Email)</div></td>
+                    <td class="small">@(l.User?.DonVi)</td>
+                    <td class="small">@(l.ThoiGianNop?.ToString("dd/MM/yyyy HH:mm"))</td>
+                    <td class="text-center">@(l.ThoiGianLam.HasValue ? l.ThoiGianLam.Value.ToString("mm\\:ss") : "–")</td>
+                    <td class="text-center">@l.SoCauDung/@l.TongSoCau</td>
+                    <td class="text-center fw-bold">@l.Diem.ToString("0.##")</td>
+                    <td class="text-end"><a asp-area="" asp-controller="CuocThi" asp-action="KetQua" asp-route-id="@l.MaLuotThi" target="_blank" class="btn btn-sm btn-outline-secondary">Bài làm</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

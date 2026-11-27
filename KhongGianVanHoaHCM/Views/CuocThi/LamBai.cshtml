@@ -1,0 +1,102 @@
+@model LamBaiViewModel
+@{
+    ViewData["Title"] = "Làm bài thi";
+    var ct = Model.LuotThi.CuocThi!;
+}
+<div class="row g-4">
+    <div class="col-lg-9 order-2 order-lg-1">
+        <h1 class="h4 font-serif text-kg">@ct.TenCuocThi</h1>
+        <p class="text-secondary small">Chọn một đáp án đúng cho mỗi câu. Bài sẽ tự động nộp khi hết giờ.</p>
+
+        <form id="formBaiThi" asp-action="NopBai" asp-route-id="@Model.LuotThi.MaLuotThi" method="post">
+            @foreach (var chiTiet in Model.CauHois)
+            {
+                var ch = chiTiet.CauHoi!;
+                <div class="kg-cau-hoi" id="cau-@chiTiet.ThuTu">
+                    <div class="fw-semibold mb-3"><span class="badge bg-danger me-2">Câu @chiTiet.ThuTu</span>@ch.NoiDung</div>
+                    @foreach (var kyTu in new[] { "A", "B", "C", "D" })
+                    {
+                        var idInput = $"ch{ch.MaCauHoi}{kyTu}";
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="traLoi[@ch.MaCauHoi]" id="@idInput" value="@kyTu"
+                                   checked="@(chiTiet.DapAnChon == kyTu)" data-thu-tu="@chiTiet.ThuTu" />
+                            <label class="form-check-label w-100" for="@idInput"><strong>@kyTu.</strong> @ch.LayPhuongAn(kyTu)</label>
+                        </div>
+                    }
+                </div>
+            }
+            <div class="text-center my-4">
+                <button type="submit" class="btn btn-kg btn-lg px-5" id="nutNop"><i class="bi bi-send-check"></i> Nộp bài</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-3 order-1 order-lg-2">
+        <div class="kg-dong-ho">
+            <div class="bg-white border rounded-3 p-3 text-center mb-3">
+                <div class="small text-secondary">Thời gian còn lại</div>
+                <div id="dongHo" class="display-6 fw-bold font-serif text-kg">--:--</div>
+            </div>
+            <div class="bg-white border rounded-3 p-3">
+                <div class="small text-secondary mb-2">Đã trả lời <span id="soDaTraLoi">0</span>/@Model.CauHois.Count câu</div>
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach (var chiTiet in Model.CauHois)
+                    {
+                        <a href="#cau-@chiTiet.ThuTu" class="btn btn-sm btn-outline-secondary o-cau" data-thu-tu="@chiTiet.ThuTu" style="width:38px">@chiTiet.ThuTu</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var conLai = @Model.SoGiayConLai;
+            var form = document.getElementById("formBaiThi");
+            var dongHo = document.getElementById("dongHo");
+            var daNop = false;
+
+            function nop() {
+                if (daNop) return;
+                daNop = true;
+                form.submit();
+            }
+
+            function capNhatDongHo() {
+                var phut = Math.floor(conLai / 60), giay = conLai % 60;
+                dongHo.textContent = String(phut).padStart(2, "0") + ":" + String(giay).padStart(2, "0");
+                if (conLai <= 60) dongHo.classList.add("text-danger");
+                if (conLai <= 0) { nop(); return; }
+                conLai--;
+            }
+            capNhatDongHo();
+            setInterval(capNhatDongHo, 1000);
+
+            // Đánh dấu các câu đã trả lời
+            function demCauDaTraLoi() {
+                var daTraLoi = new Set();
+                form.querySelectorAll("input[type=radio]:checked").forEach(function (r) { daTraLoi.add(r.dataset.thuTu); });
+                document.getElementById("soDaTraLoi").textContent = daTraLoi.size;
+                document.querySelectorAll(".o-cau").forEach(function (o) {
+                    var xong = daTraLoi.has(o.dataset.thuTu);
+                    o.classList.toggle("btn-success", xong);
+                    o.classList.toggle("btn-outline-secondary", !xong);
+                });
+            }
+            form.addEventListener("change", demCauDaTraLoi);
+            demCauDaTraLoi();
+
+            form.addEventListener("submit", function (e) {
+                if (daNop) return;
+                var chuaTraLoi = @Model.CauHois.Count - form.querySelectorAll("input[type=radio]:checked").length;
+                if (chuaTraLoi > 0 && !confirm("Bạn còn " + chuaTraLoi + " câu chưa trả lời. Vẫn nộp bài?")) {
+                    e.preventDefault();
+                    return;
+                }
+                daNop = true;
+            });
+        })();
+    </script>
+}

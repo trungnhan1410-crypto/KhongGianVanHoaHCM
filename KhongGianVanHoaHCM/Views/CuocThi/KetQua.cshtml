@@ -1,0 +1,52 @@
+@model LuotThi
+@{
+    ViewData["Title"] = "Kết quả bài thi";
+    var ds = Model.ChiTietLuotThis.OrderBy(c => c.ThuTu).ToList();
+}
+<div class="bg-white border rounded-3 p-4 mb-4 text-center">
+    <h1 class="h4 font-serif text-kg">@(Model.CuocThi?.TenCuocThi)</h1>
+    <div class="text-secondary mb-3">Thí sinh: <strong>@(Model.User?.HoTen)</strong> · Nộp lúc @(Model.ThoiGianNop?.ToString("dd/MM/yyyy HH:mm:ss"))</div>
+    <div class="display-4 fw-bold font-serif text-kg">@Model.Diem.ToString("0.##") <span class="fs-4 text-secondary">/ 10</span></div>
+    <div class="mt-2">Đúng <strong>@Model.SoCauDung/@Model.TongSoCau</strong> câu
+        @if (Model.ThoiGianLam.HasValue)
+        {
+            <text>· Thời gian làm bài <strong>@Model.ThoiGianLam.Value.ToString("mm\\:ss")</strong></text>
+        }
+    </div>
+    <div class="mt-3 d-flex justify-content-center gap-2">
+        <a asp-action="ChiTiet" asp-route-id="@Model.MaCuocThi" class="btn btn-kg">Về trang cuộc thi</a>
+        <a asp-action="LichSu" class="btn btn-outline-kg">Lịch sử thi</a>
+    </div>
+</div>
+
+<h2 class="h5 kg-tieu-de">Xem lại bài làm</h2>
+@foreach (var ct in ds)
+{
+    var ch = ct.CauHoi!;
+    <div class="kg-cau-hoi">
+        <div class="fw-semibold mb-3">
+            <span class="badge @(ct.DungHayKhong ? "bg-success" : "bg-danger") me-2">Câu @ct.ThuTu</span>@ch.NoiDung
+        </div>
+        @foreach (var kyTu in new[] { "A", "B", "C", "D" })
+        {
+            var lop = kyTu == ch.DapAnDung ? "kg-dap-an-dung" : (kyTu == ct.DapAnChon ? "kg-dap-an-sai" : "");
+            <div class="form-check @lop">
+                <input class="form-check-input" type="radio" disabled checked="@(ct.DapAnChon == kyTu)" />
+                <label class="form-check-label"><strong>@kyTu.</strong> @ch.LayPhuongAn(kyTu)
+                    @if (kyTu == ch.DapAnDung)
+                    {
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                    }
+                </label>
+            </div>
+        }
+        @if (string.IsNullOrEmpty(ct.DapAnChon))
+        {
+            <div class="small text-danger">Bạn chưa trả lời câu này.</div>
+        }
+        @if (!string.IsNullOrEmpty(ch.GiaiThich))
+        {
+            <div class="small text-secondary mt-2"><i class="bi bi-lightbulb"></i> @ch.GiaiThich</div>
+        }
+    </div>
+}

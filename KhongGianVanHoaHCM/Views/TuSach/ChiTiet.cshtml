@@ -1,0 +1,75 @@
+@model TuLieu
+@{
+    ViewData["Title"] = Model.TenTuLieu;
+    var cungLoai = ViewBag.CungLoai as List<TuLieu> ?? new List<TuLieu>();
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index">Tủ sách điện tử</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Chi tiết</li>
+    </ol>
+</nav>
+
+<div class="bg-white border rounded-3 p-4 mb-4">
+    <div class="row g-4">
+        <div class="col-md-3 col-6 mx-auto"><partial name="_BiaTuLieu" model="Model" /></div>
+        <div class="col-md-9">
+            <span class="badge bg-kg-nhat text-kg">@Model.Loai.TenHienThi()</span>
+            <h1 class="h3 font-serif text-kg mt-2">@Model.TenTuLieu</h1>
+            <table class="table table-sm w-auto">
+                <tbody>
+                    @if (!string.IsNullOrEmpty(Model.TacGia))
+                    {
+                        <tr><th class="pe-4">Tác giả</th><td>@Model.TacGia</td></tr>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.NhaXuatBan))
+                    {
+                        <tr><th class="pe-4">Nhà xuất bản / Cơ quan</th><td>@Model.NhaXuatBan</td></tr>
+                    }
+                    @if (Model.NamXuatBan.HasValue)
+                    {
+                        <tr><th class="pe-4">Năm</th><td>@Model.NamXuatBan</td></tr>
+                    }
+                    <tr><th class="pe-4">Lượt đọc trực tuyến</th><td>@Model.LuotXem</td></tr>
+                </tbody>
+            </table>
+            @if (!string.IsNullOrEmpty(Model.MoTa))
+            {
+                <p class="kg-noi-dung" style="white-space:pre-line">@Model.MoTa</p>
+            }
+
+            @if (Model.CoBanDienTu)
+            {
+                if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-action="Doc" asp-route-id="@Model.MaTuLieu" class="btn btn-kg"><i class="bi bi-book-half"></i> Đọc trực tuyến</a>
+                }
+                else
+                {
+                    <a asp-controller="TaiKhoan" asp-action="DangNhap" asp-route-returnUrl="@Url.Action("Doc", new { id = Model.MaTuLieu })" class="btn btn-outline-kg"><i class="bi bi-lock"></i> Đăng nhập để đọc bản điện tử</a>
+                }
+            }
+            else
+            {
+                <div class="alert alert-light border small mb-0"><i class="bi bi-info-circle"></i> Tư liệu hiện có bản in tại Không gian văn hóa Hồ Chí Minh của @HangSo.TenDonVi, chưa có bản điện tử.</div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (cungLoai.Any())
+{
+    <h2 class="h5 kg-tieu-de">Tư liệu cùng loại</h2>
+    <div class="row g-4">
+        @foreach (var tl in cungLoai)
+        {
+            <div class="col-6 col-md-3 col-lg-2">
+                <a asp-action="ChiTiet" asp-route-id="@tl.MaTuLieu" class="text-decoration-none text-dark">
+                    <partial name="_BiaTuLieu" model="tl" />
+                    <div class="small fw-semibold mt-2">@tl.TenTuLieu</div>
+                </a>
+            </div>
+        }
+    </div>
+}

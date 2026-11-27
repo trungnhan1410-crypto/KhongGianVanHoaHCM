@@ -1,0 +1,8 @@
+@model SuKien
+@{
+    ViewData["Title"] = "Sửa sự kiện";
+}
+<form asp-action="Edit" asp-route-id="@Model.MaSuKien" method="post" class="ad-the p-4" style="max-width:760px">
+    <partial name="_Form" model="Model" />
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

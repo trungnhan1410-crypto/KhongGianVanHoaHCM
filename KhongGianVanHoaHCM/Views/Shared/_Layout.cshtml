@@ -1,0 +1,140 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var hoTen = User.FindFirst(KGVHClaimsPrincipalFactory.ClaimHoTen)?.Value ?? User.Identity?.Name;
+    string Active(params string[] ds) => ds.Contains(controller) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] != null ? ViewData["Title"] + " – " : "")@HangSo.TenWebsite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="kg-topbar py-1">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="d-none d-md-inline"><i class="bi bi-geo-alt"></i> @HangSo.TenDonVi – Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</span>
+            <div class="ms-auto d-flex gap-3 align-items-center">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    if (User.IsInRole(VaiTro.Admin))
+                    {
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i> Trang quản trị</a>
+                    }
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> @hoTen</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-area="" asp-controller="TaiKhoan" asp-action="HoSo"><i class="bi bi-person"></i> Hồ sơ cá nhân</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="CuocThi" asp-action="LichSu"><i class="bi bi-clock-history"></i> Lịch sử thi</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="LamTheo" asp-action="Index"><i class="bi bi-journal-check"></i> Đăng ký làm theo</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="TaiKhoan" asp-action="DoiMatKhau"><i class="bi bi-key"></i> Đổi mật khẩu</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                                    <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a asp-area="" asp-controller="TaiKhoan" asp-action="DangNhap"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a>
+                    <a asp-area="" asp-controller="TaiKhoan" asp-action="DangKy"><i class="bi bi-person-plus"></i> Đăng ký</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <header class="kg-header py-3">
+        <div class="container">
+            <a class="kg-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="kg-logo"><i class="bi bi-star-fill"></i></span>
+                <span class="kg-ten">
+                    <small>@HangSo.TenDonVi</small>
+                    Không gian văn hóa Hồ Chí Minh
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg kg-nav sticky-top shadow-sm py-0">
+        <div class="container">
+            <button class="navbar-toggler my-2" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuChinh">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link @Active("Home")" asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle @Active("BaiViet")" href="#" data-bs-toggle="dropdown">Bài viết</a>
+                        <ul class="dropdown-menu">
+                            @await Component.InvokeAsync("MenuChuyenMuc")
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link @Active("BienNien")" asp-area="" asp-controller="BienNien" asp-action="Index">Biên niên</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle @Active("TuSach", "ThuVienAnh", "Video")" href="#" data-bs-toggle="dropdown">Tư liệu</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-area="" asp-controller="TuSach" asp-action="Index"><i class="bi bi-book"></i> Tủ sách điện tử</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="ThuVienAnh" asp-action="Index"><i class="bi bi-images"></i> Thư viện ảnh</a></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="Video" asp-action="Index"><i class="bi bi-play-btn"></i> Video tư liệu</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link @Active("CuocThi")" asp-area="" asp-controller="CuocThi" asp-action="Index">Cuộc thi</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("LamTheo")" asp-area="" asp-controller="LamTheo" asp-action="Index">Làm theo lời Bác</a></li>
+                    <li class="nav-item"><a class="nav-link @Active("SoCamTuong")" asp-area="" asp-controller="SoCamTuong" asp-action="Index">Sổ cảm tưởng</a></li>
+                </ul>
+                <form class="d-flex my-2 my-lg-0" asp-area="" asp-controller="BaiViet" asp-action="Index" method="get" role="search">
+                    <input class="form-control form-control-sm me-2" type="search" name="tuKhoa" placeholder="Tìm bài viết..." aria-label="Tìm kiếm" />
+                    <button class="btn btn-sm btn-kg" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <partial name="_ThongBao" />
+        @RenderBody()
+    </main>
+
+    <footer class="kg-footer pt-4 pb-3 mt-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="font-serif text-white">Không gian văn hóa Hồ Chí Minh trực tuyến</h5>
+                    <p class="small mb-0">Không gian số giới thiệu cuộc đời, sự nghiệp, tư tưởng, đạo đức, phong cách Hồ Chí Minh; phục vụ học tập và làm theo Bác của sinh viên, giảng viên, viên chức @HangSo.TenDonVi.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6 class="text-white">Khám phá</h6>
+                    <ul class="list-unstyled small">
+                        <li><a asp-area="" asp-controller="Home" asp-action="GioiThieu">Giới thiệu</a></li>
+                        <li><a asp-area="" asp-controller="BienNien" asp-action="Index">Biên niên sự kiện</a></li>
+                        <li><a asp-area="" asp-controller="TuSach" asp-action="Index">Tủ sách điện tử</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6 class="text-white">Tham gia</h6>
+                    <ul class="list-unstyled small">
+                        <li><a asp-area="" asp-controller="CuocThi" asp-action="Index">Cuộc thi tìm hiểu</a></li>
+                        <li><a asp-area="" asp-controller="LamTheo" asp-action="Index">Đăng ký làm theo</a></li>
+                        <li><a asp-area="" asp-controller="SoCamTuong" asp-action="Index">Sổ cảm tưởng</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light opacity-25" />
+            <p class="small mb-0 text-center">&copy; @DateTime.Now.Year – Đồ án môn học Chuyên đề ASP.NET – @HangSo.TenDonVi</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

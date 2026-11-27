@@ -1,0 +1,129 @@
+/* ===== Không gian văn hóa Hồ Chí Minh – giao diện người dùng ===== */
+:root {
+    --kg-do: #a61c1c;
+    --kg-do-dam: #7a1010;
+    --kg-vang: #e8b33a;
+    --kg-vang-nhat: #fdf6e3;
+    --kg-nen: #faf7f2;
+    --kg-chu: #2b2321;
+    --kg-chu-phu: #6b5e57;
+    --kg-vien: #eadfd2;
+}
+
+html { font-size: 15px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+body {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    background: var(--kg-nen);
+    color: var(--kg-chu);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+h1, h2, h3, .font-serif { font-family: "Noto Serif", Georgia, serif; }
+
+a { color: var(--kg-do); }
+a:hover { color: var(--kg-do-dam); }
+
+/* ----- Thanh trên cùng & điều hướng ----- */
+.kg-topbar { background: var(--kg-do-dam); color: #f7e7c4; font-size: .85rem; }
+.kg-topbar a { color: #f7e7c4; text-decoration: none; }
+.kg-header { background: linear-gradient(90deg, var(--kg-do) 0%, #c0392b 100%); }
+.kg-brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .75rem; }
+.kg-brand:hover { color: #fff; }
+.kg-brand .kg-logo {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--kg-vang); color: var(--kg-do-dam);
+    display: grid; place-items: center; font-size: 1.5rem;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.35);
+}
+.kg-brand .kg-ten { font-family: "Noto Serif", serif; font-weight: 700; line-height: 1.15; font-size: 1.15rem; }
+.kg-brand .kg-ten small { display: block; font-family: "Be Vietnam Pro", sans-serif; font-weight: 500; font-size: .75rem; color: #fbe3b0; letter-spacing: .04em; text-transform: uppercase; }
+
+.kg-nav { background: #fff; border-bottom: 3px solid var(--kg-vang); }
+.kg-nav .nav-link { color: var(--kg-chu); font-weight: 500; padding: .9rem .9rem !important; }
+.kg-nav .nav-link:hover, .kg-nav .nav-link.active { color: var(--kg-do); }
+.kg-nav .dropdown-menu { border-top: 3px solid var(--kg-do); border-radius: 0 0 .5rem .5rem; }
+
+/* ----- Banner trang chủ ----- */
+.kg-hero {
+    background: radial-gradient(circle at 80% 20%, rgba(232,179,58,.35), transparent 40%),
+                linear-gradient(135deg, var(--kg-do-dam), var(--kg-do));
+    color: #fff; border-radius: 1rem; overflow: hidden; position: relative;
+}
+.kg-hero .kg-sao { position: absolute; right: -40px; bottom: -60px; font-size: 16rem; color: rgba(232,179,58,.18); line-height: 1; }
+.kg-hero h1 { font-weight: 700; }
+.kg-hero blockquote { border-left: 4px solid var(--kg-vang); padding-left: 1rem; font-style: italic; color: #fde9c0; }
+
+.kg-tieu-de {
+    font-family: "Noto Serif", serif; font-weight: 700; color: var(--kg-do);
+    border-bottom: 2px solid var(--kg-vien); padding-bottom: .5rem; margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: .5rem;
+}
+.kg-tieu-de::before { content: ""; width: 6px; height: 1.4em; background: var(--kg-vang); border-radius: 3px; }
+
+.kg-the { background: #fff; border: 1px solid var(--kg-vien); border-radius: .75rem; overflow: hidden; height: 100%; transition: box-shadow .2s, transform .2s; }
+.kg-the:hover { box-shadow: 0 .5rem 1.25rem rgba(122,16,16,.12); transform: translateY(-2px); }
+.kg-the .kg-anh { aspect-ratio: 16/9; object-fit: cover; width: 100%; background: var(--kg-vang-nhat); }
+.kg-the .kg-anh-trong { aspect-ratio: 16/9; display: grid; place-items: center; background: linear-gradient(135deg, #f8e9c9, #f3d9a4); color: var(--kg-do); font-size: 2.5rem; }
+.kg-the h3, .kg-the h5 { font-size: 1.05rem; line-height: 1.4; }
+.kg-the a.stretched-link { color: var(--kg-chu); text-decoration: none; }
+.kg-the a.stretched-link:hover { color: var(--kg-do); }
+.kg-meta { font-size: .82rem; color: var(--kg-chu-phu); }
+
+.kg-thong-ke { background: #fff; border: 1px solid var(--kg-vien); border-radius: .75rem; text-align: center; padding: 1rem; }
+.kg-thong-ke .so { font-family: "Noto Serif", serif; font-size: 1.8rem; font-weight: 700; color: var(--kg-do); }
+
+/* ----- Bìa sách tạo tự động khi chưa có ảnh ----- */
+.kg-bia {
+    aspect-ratio: 3/4; border-radius: .35rem .75rem .75rem .35rem; padding: 1rem .9rem;
+    background: linear-gradient(160deg, var(--kg-do), var(--kg-do-dam)); color: #fbe3b0;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 .25rem .75rem rgba(0,0,0,.15);
+    font-family: "Noto Serif", serif; overflow: hidden;
+}
+.kg-bia.loai-1 { background: linear-gradient(160deg, #1f4e79, #123150); }
+.kg-bia.loai-2 { background: linear-gradient(160deg, #6d4c1d, #4a3210); }
+.kg-bia .ten { font-weight: 700; font-size: 1rem; line-height: 1.3; color: #fff; }
+.kg-bia .tac-gia { font-size: .78rem; }
+.kg-bia-anh { aspect-ratio: 3/4; object-fit: cover; width: 100%; border-radius: .35rem .75rem .75rem .35rem; box-shadow: 0 .25rem .75rem rgba(0,0,0,.15); }
+
+/* ----- Dòng thời gian (Biên niên) ----- */
+.kg-timeline { position: relative; padding-left: 2.2rem; }
+.kg-timeline::before { content: ""; position: absolute; left: .7rem; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--kg-vang), var(--kg-do)); border-radius: 2px; }
+.kg-timeline .muc { position: relative; margin-bottom: 1.5rem; }
+.kg-timeline .muc::before { content: ""; position: absolute; left: -1.95rem; top: .35rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 3px solid var(--kg-do); }
+.kg-timeline .nam { font-family: "Noto Serif", serif; font-weight: 700; color: var(--kg-do); font-size: 1.25rem; }
+.kg-timeline .noi-dung { background: #fff; border: 1px solid var(--kg-vien); border-radius: .75rem; padding: .9rem 1.1rem; }
+
+/* ----- Nội dung bài viết ----- */
+.kg-noi-dung { font-size: 1.05rem; line-height: 1.8; text-align: justify; }
+.kg-noi-dung img { max-width: 100%; height: auto; border-radius: .5rem; }
+
+/* ----- Thi trắc nghiệm ----- */
+.kg-dong-ho { position: sticky; top: .75rem; z-index: 10; }
+.kg-cau-hoi { background: #fff; border: 1px solid var(--kg-vien); border-radius: .75rem; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+.kg-cau-hoi .form-check { padding: .55rem .75rem .55rem 2.3rem; border: 1px solid var(--kg-vien); border-radius: .5rem; margin-bottom: .5rem; }
+.kg-cau-hoi .form-check:has(input:checked) { background: var(--kg-vang-nhat); border-color: var(--kg-vang); }
+.kg-dap-an-dung { background: #e8f5e9 !important; border-color: #66bb6a !important; }
+.kg-dap-an-sai { background: #fdecea !important; border-color: #e57373 !important; }
+
+/* ----- Thư viện ảnh ----- */
+.kg-anh-luoi { aspect-ratio: 4/3; object-fit: cover; width: 100%; border-radius: .5rem; cursor: zoom-in; }
+
+.kg-footer { background: var(--kg-do-dam); color: #f3dcb0; }
+.kg-footer a { color: #fde9c0; }
+
+.btn-kg { background: var(--kg-do); border-color: var(--kg-do); color: #fff; }
+.btn-kg:hover, .btn-kg:focus { background: var(--kg-do-dam); border-color: var(--kg-do-dam); color: #fff; }
+.btn-outline-kg { border-color: var(--kg-do); color: var(--kg-do); }
+.btn-outline-kg:hover { background: var(--kg-do); color: #fff; }
+.text-kg { color: var(--kg-do) !important; }
+.bg-kg-nhat { background: var(--kg-vang-nhat) !important; }
+
+.pagination .page-link { color: var(--kg-do); }
+.pagination .active .page-link { background: var(--kg-do); border-color: var(--kg-do); color: #fff; }

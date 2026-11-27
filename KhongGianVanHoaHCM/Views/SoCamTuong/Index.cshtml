@@ -1,0 +1,40 @@
+@model PaginatedList<SoCamTuong>
+@{
+    ViewData["Title"] = "Sổ cảm tưởng";
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h1 class="h3 kg-tieu-de">Sổ cảm tưởng trực tuyến</h1>
+        @if (!Model.Any())
+        {
+            <div class="alert alert-light border">Chưa có cảm tưởng nào được hiển thị.</div>
+        }
+        @foreach (var c in Model)
+        {
+            <div class="bg-white border rounded-3 p-4 mb-3">
+                <i class="bi bi-quote fs-3 text-kg"></i>
+                <p class="fst-italic mb-2" style="white-space:pre-line">@c.NoiDung</p>
+                <div class="kg-meta"><strong>@(c.User?.HoTen)</strong>@(string.IsNullOrEmpty(c.User?.DonVi) ? "" : " – " + c.User!.DonVi) · @c.NgayViet.ToString("dd/MM/yyyy")</div>
+            </div>
+        }
+        <partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model)" />
+    </div>
+    <div class="col-lg-4">
+        <div class="bg-white border rounded-3 p-4 kg-dong-ho">
+            <h2 class="h5 font-serif text-kg">Ghi cảm tưởng</h2>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-action="Viet" method="post">
+                    <textarea name="noiDung" class="form-control mb-2" rows="6" minlength="10" maxlength="2000" required
+                              placeholder="Cảm nghĩ của bạn sau khi tìm hiểu về cuộc đời, sự nghiệp của Bác..."></textarea>
+                    <button type="submit" class="btn btn-kg w-100"><i class="bi bi-pen"></i> Gửi cảm tưởng</button>
+                </form>
+                <p class="small text-secondary mt-2 mb-0">Cảm tưởng sẽ hiển thị sau khi được quản trị viên duyệt.</p>
+            }
+            else
+            {
+                <p class="mb-0"><a asp-controller="TaiKhoan" asp-action="DangNhap" asp-route-returnUrl="/SoCamTuong">Đăng nhập</a> để ghi cảm tưởng.</p>
+            }
+        </div>
+    </div>
+</div>

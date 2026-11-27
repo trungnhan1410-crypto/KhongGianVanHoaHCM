@@ -1,0 +1,126 @@
+@model TrangChuViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="kg-hero p-4 p-md-5 mb-4">
+    <i class="bi bi-star-fill kg-sao"></i>
+    <div class="row align-items-center position-relative">
+        <div class="col-lg-8">
+            <p class="text-uppercase small fw-semibold mb-2" style="letter-spacing:.08em;color:#fbe3b0">@HangSo.TenDonVi</p>
+            <h1 class="display-6 mb-3">Không gian văn hóa Hồ Chí Minh trực tuyến</h1>
+            <p class="lead mb-4">Tìm hiểu cuộc đời, sự nghiệp, tư tưởng, đạo đức, phong cách của Chủ tịch Hồ Chí Minh – mọi lúc, mọi nơi.</p>
+            <blockquote class="mb-4">"Không có gì quý hơn độc lập, tự do." <span class="small">– Hồ Chí Minh, 17/7/1966</span></blockquote>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="BaiViet" asp-action="Index" class="btn btn-warning fw-semibold"><i class="bi bi-journal-text"></i> Đọc bài viết</a>
+                <a asp-controller="CuocThi" asp-action="Index" class="btn btn-outline-light"><i class="bi bi-patch-question"></i> Tham gia cuộc thi</a>
+                <a asp-controller="LamTheo" asp-action="DangKy" class="btn btn-outline-light"><i class="bi bi-pencil-square"></i> Đăng ký làm theo</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-5">
+    <div class="col-6 col-md-3"><div class="kg-thong-ke"><div class="so">@Model.TongBaiViet</div><div class="small text-secondary">Bài viết</div></div></div>
+    <div class="col-6 col-md-3"><div class="kg-thong-ke"><div class="so">@Model.TongTuLieu</div><div class="small text-secondary">Tư liệu trong tủ sách</div></div></div>
+    <div class="col-6 col-md-3"><div class="kg-thong-ke"><div class="so">@Model.TongThanhVien</div><div class="small text-secondary">Thành viên</div></div></div>
+    <div class="col-6 col-md-3"><div class="kg-thong-ke"><div class="so">@Model.TongLuotThi</div><div class="small text-secondary">Lượt dự thi</div></div></div>
+</div>
+
+@if (Model.BaiNoiBat.Any())
+{
+    <h2 class="h4 kg-tieu-de">Bài viết nổi bật</h2>
+    <div class="row g-4 mb-5">
+        @foreach (var bv in Model.BaiNoiBat)
+        {
+            <div class="col-sm-6 col-lg-3"><partial name="_TheBaiViet" model="bv" /></div>
+        }
+    </div>
+}
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <h2 class="h4 kg-tieu-de">Bài viết mới</h2>
+        <div class="row g-4">
+            @foreach (var bv in Model.BaiMoi)
+            {
+                <div class="col-md-6"><partial name="_TheBaiViet" model="bv" /></div>
+            }
+        </div>
+        <div class="text-center mt-3"><a asp-controller="BaiViet" asp-action="Index" class="btn btn-outline-kg">Xem tất cả bài viết</a></div>
+    </div>
+    <div class="col-lg-4">
+        <h2 class="h4 kg-tieu-de">Dấu mốc cuộc đời</h2>
+        <div class="kg-timeline">
+            @foreach (var sk in Model.SuKienTieuBieu)
+            {
+                <div class="muc">
+                    <div class="nam">@sk.ThoiGian</div>
+                    <div class="fw-semibold">@sk.TieuDe</div>
+                </div>
+            }
+        </div>
+        <a asp-controller="BienNien" asp-action="Index" class="btn btn-sm btn-outline-kg">Xem biên niên đầy đủ</a>
+
+        @if (Model.CuocThiDangMo.Any())
+        {
+            <h2 class="h4 kg-tieu-de mt-5">Cuộc thi đang diễn ra</h2>
+            @foreach (var ct in Model.CuocThiDangMo)
+            {
+                <div class="kg-the p-3 mb-3 position-relative">
+                    <div class="fw-semibold mb-1"><a class="stretched-link text-decoration-none" asp-controller="CuocThi" asp-action="ChiTiet" asp-route-id="@ct.MaCuocThi">@ct.TenCuocThi</a></div>
+                    <div class="kg-meta"><i class="bi bi-hourglass-split"></i> Hạn chót: @ct.NgayKetThuc.ToString("dd/MM/yyyy") · @ct.SoCauHoi câu / @ct.ThoiGianLamBai phút</div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@if (Model.TuLieuMoi.Any())
+{
+    <h2 class="h4 kg-tieu-de">Tủ sách điện tử</h2>
+    <div class="row g-4 mb-5">
+        @foreach (var tl in Model.TuLieuMoi)
+        {
+            <div class="col-6 col-md-4 col-lg-2">
+                <a asp-controller="TuSach" asp-action="ChiTiet" asp-route-id="@tl.MaTuLieu" class="text-decoration-none">
+                    <partial name="_BiaTuLieu" model="tl" />
+                    <div class="small mt-2 text-dark fw-semibold">@tl.TenTuLieu</div>
+                </a>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.VideoMoi.Any())
+{
+    <h2 class="h4 kg-tieu-de">Video tư liệu</h2>
+    <div class="row g-4 mb-5">
+        @foreach (var v in Model.VideoMoi)
+        {
+            <div class="col-md-4">
+                <div class="kg-the position-relative">
+                    <img src="@YoutubeHelper.AnhThumbnail(v.MaYoutube)" class="kg-anh" alt="@v.TieuDe" loading="lazy" />
+                    <div class="p-3"><a class="stretched-link fw-semibold" asp-controller="Video" asp-action="Xem" asp-route-id="@v.MaVideo">@v.TieuDe</a></div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.CamTuongMoi.Any())
+{
+    <h2 class="h4 kg-tieu-de">Cảm tưởng mới</h2>
+    <div class="row g-4">
+        @foreach (var c in Model.CamTuongMoi)
+        {
+            <div class="col-md-4">
+                <div class="kg-the p-3">
+                    <i class="bi bi-quote fs-2 text-kg"></i>
+                    <p class="fst-italic mb-2">@c.NoiDung</p>
+                    <div class="kg-meta">– @(c.User?.HoTen), @(c.User?.DonVi)</div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,25 @@
+@model HinhAnh
+@{
+    ViewData["Title"] = "Sửa thông tin ảnh";
+}
+<form asp-action="Edit" asp-route-id="@Model.MaHinhAnh" method="post" class="ad-the p-4" style="max-width:760px">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <input type="hidden" asp-for="MaHinhAnh" />
+    <img src="@Model.DuongDan" class="img-fluid rounded mb-3" style="max-height:280px" alt="" />
+    <div class="mb-3">
+        <label asp-for="TieuDe" class="form-label fw-semibold"></label>
+        <input asp-for="TieuDe" class="form-control" />
+        <span asp-validation-for="TieuDe" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ChuDe" class="form-label fw-semibold"></label>
+        <input asp-for="ChuDe" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="MoTa" class="form-label fw-semibold"></label>
+        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

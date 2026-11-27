@@ -1,0 +1,34 @@
+@model List<Video>
+@{
+    ViewData["Title"] = "Video tư liệu";
+}
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-kg"><i class="bi bi-plus-lg"></i> Thêm video</a>
+</div>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th></th><th>Tiêu đề</th><th>Mã YouTube</th><th>Ngày đăng</th><th class="text-center">Lượt xem</th><th></th></tr></thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-secondary py-4">Chưa có video. Hãy thêm liên kết video tư liệu từ các kênh chính thống.</td></tr>
+            }
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td><img src="@YoutubeHelper.AnhThumbnail(v.MaYoutube)" class="anh-nho" alt="" /></td>
+                    <td class="fw-semibold">@v.TieuDe</td>
+                    <td><code>@v.MaYoutube</code></td>
+                    <td class="small">@v.NgayDang.ToString("dd/MM/yyyy")</td>
+                    <td class="text-center">@v.LuotXem</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@v.MaVideo" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@v.MaVideo" method="post" class="d-inline" data-xac-nhan="Xóa video này?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

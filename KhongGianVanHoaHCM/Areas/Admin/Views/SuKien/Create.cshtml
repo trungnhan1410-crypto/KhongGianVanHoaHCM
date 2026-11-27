@@ -1,0 +1,8 @@
+@model SuKien
+@{
+    ViewData["Title"] = "Thêm sự kiện";
+}
+<form asp-action="Create" method="post" class="ad-the p-4" style="max-width:760px">
+    <partial name="_Form" model="Model" />
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

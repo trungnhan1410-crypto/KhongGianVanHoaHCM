@@ -1,0 +1,30 @@
+@model SuKien
+<div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+<input type="hidden" asp-for="MaSuKien" />
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label asp-for="Nam" class="form-label fw-semibold"></label>
+        <input asp-for="Nam" class="form-control" />
+        <span asp-validation-for="Nam" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ThoiGian" class="form-label fw-semibold"></label>
+        <input asp-for="ThoiGian" class="form-control" placeholder="Ví dụ: 2/9/1945" />
+        <span asp-validation-for="ThoiGian" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ThuTu" class="form-label fw-semibold"></label>
+        <input asp-for="ThuTu" class="form-control" />
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="TieuDe" class="form-label fw-semibold"></label>
+    <input asp-for="TieuDe" class="form-control" />
+    <span asp-validation-for="TieuDe" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label fw-semibold"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+</div>
+<button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>

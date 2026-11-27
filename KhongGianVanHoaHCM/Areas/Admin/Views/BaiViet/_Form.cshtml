@@ -1,0 +1,61 @@
+@model BaiViet
+<div asp-validation-summary="All" class="text-danger small"></div>
+<input type="hidden" asp-for="MaBaiViet" />
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <label asp-for="TieuDe" class="form-label fw-semibold"></label>
+            <input asp-for="TieuDe" class="form-control" />
+            <span asp-validation-for="TieuDe" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="TomTat" class="form-label fw-semibold"></label>
+            <textarea asp-for="TomTat" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NoiDung" class="form-label fw-semibold"></label>
+            <textarea asp-for="NoiDung" class="form-control" rows="14"></textarea>
+            <span asp-validation-for="NoiDung" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NguonTrich" class="form-label fw-semibold"></label>
+            <input asp-for="NguonTrich" class="form-control" placeholder="Ví dụ: Báo Nhân Dân, Bảo tàng Hồ Chí Minh..." />
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="mb-3">
+            <label asp-for="MaChuyenMuc" class="form-label fw-semibold"></label>
+            <select asp-for="MaChuyenMuc" class="form-select" asp-items="ViewBag.DsChuyenMuc">
+                <option value="0">-- Chọn chuyên mục --</option>
+            </select>
+            <span asp-validation-for="MaChuyenMuc" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NgayDang" class="form-label fw-semibold"></label>
+            <input asp-for="NgayDang" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="fileAnh">Ảnh đại diện</label>
+            @if (!string.IsNullOrEmpty(Model.AnhDaiDien))
+            {
+                <img src="@Model.AnhDaiDien" class="img-fluid rounded mb-2" alt="" />
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="xoaAnh" value="true" id="xoaAnh" />
+                    <label class="form-check-label small" for="xoaAnh">Xóa ảnh hiện tại</label>
+                </div>
+            }
+            <input type="file" name="fileAnh" id="fileAnh" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+            <div class="form-text">JPG, PNG, GIF, WEBP – tối đa 5 MB.</div>
+        </div>
+        <div class="form-check mb-2">
+            <input asp-for="NoiBat" class="form-check-input" />
+            <label asp-for="NoiBat" class="form-check-label"></label>
+        </div>
+        <div class="form-check mb-4">
+            <input asp-for="HienThi" class="form-check-input" />
+            <label asp-for="HienThi" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-kg w-100"><i class="bi bi-save"></i> Lưu bài viết</button>
+        <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Hủy</a>
+    </div>
+</div>

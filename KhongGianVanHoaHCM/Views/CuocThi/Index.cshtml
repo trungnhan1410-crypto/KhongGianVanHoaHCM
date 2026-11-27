@@ -1,0 +1,46 @@
+@model List<CuocThi>
+@{
+    ViewData["Title"] = "Cuộc thi tìm hiểu";
+    var soCau = ViewBag.SoCauHoi as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center">
+    <h1 class="h3 kg-tieu-de flex-grow-1">Cuộc thi trắc nghiệm trực tuyến</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="LichSu" class="btn btn-sm btn-outline-kg mb-3"><i class="bi bi-clock-history"></i> Lịch sử thi của tôi</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">Hiện chưa có cuộc thi nào.</div>
+}
+<div class="row g-4">
+    @foreach (var ct in Model)
+    {
+        <div class="col-md-6">
+            <div class="kg-the p-4 position-relative">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <i class="bi bi-trophy-fill text-warning fs-2"></i>
+                    @if (ct.DangDienRa)
+                    {
+                        <span class="badge bg-success">Đang diễn ra</span>
+                    }
+                    else if (DateTime.Now < ct.NgayBatDau)
+                    {
+                        <span class="badge bg-info text-dark">Sắp diễn ra</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Đã kết thúc</span>
+                    }
+                </div>
+                <h2 class="h5 font-serif"><a class="stretched-link text-decoration-none text-dark" asp-action="ChiTiet" asp-route-id="@ct.MaCuocThi">@ct.TenCuocThi</a></h2>
+                <ul class="list-unstyled kg-meta mb-0">
+                    <li><i class="bi bi-calendar-range"></i> @ct.NgayBatDau.ToString("dd/MM/yyyy") – @ct.NgayKetThuc.ToString("dd/MM/yyyy")</li>
+                    <li><i class="bi bi-list-ol"></i> @ct.SoCauHoi câu/lượt (ngân hàng @(soCau.TryGetValue(ct.MaCuocThi, out var n) ? n : 0) câu) · <i class="bi bi-stopwatch"></i> @ct.ThoiGianLamBai phút · Tối đa @ct.SoLanThiToiDa lượt</li>
+                </ul>
+            </div>
+        </div>
+    }
+</div>

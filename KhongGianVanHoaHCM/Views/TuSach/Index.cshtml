@@ -1,0 +1,60 @@
+@model TuSachIndexViewModel
+@{
+    ViewData["Title"] = "Tủ sách điện tử";
+}
+<h1 class="h3 kg-tieu-de">Tủ sách điện tử về Bác</h1>
+
+<form asp-action="Index" method="get" class="kg-the p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold" for="tuKhoa">Tên tư liệu / tác giả</label>
+            <input class="form-control" id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" placeholder="Nhập từ khóa..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold" for="loai">Loại tư liệu</label>
+            <select class="form-select" id="loai" name="loai" asp-items="Html.GetEnumSelectList<LoaiTuLieu>()">
+                <option value="">-- Tất cả --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="chiBanDienTu" name="chiBanDienTu" value="true" checked="@Model.ChiBanDienTu" />
+                <label class="form-check-label small" for="chiBanDienTu">Có bản PDF</label>
+            </div>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-kg" type="submit"><i class="bi bi-funnel"></i> Lọc</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.TuLieus.Any())
+{
+    <div class="alert alert-light border">Chưa có tư liệu phù hợp.</div>
+}
+<div class="row g-4">
+    @foreach (var tl in Model.TuLieus)
+    {
+        <div class="col-6 col-md-4 col-lg-2">
+            <a asp-action="ChiTiet" asp-route-id="@tl.MaTuLieu" class="text-decoration-none text-dark">
+                <partial name="_BiaTuLieu" model="tl" />
+                <div class="small fw-semibold mt-2">@tl.TenTuLieu</div>
+                <div class="kg-meta">
+                    @tl.Loai.TenHienThi()
+                    @if (tl.CoBanDienTu)
+                    {
+                        <span class="badge bg-success ms-1">PDF</span>
+                    }
+                </div>
+            </a>
+        </div>
+    }
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model.TuLieus, new { tuKhoa = Model.TuKhoa, loai = Model.Loai, chiBanDienTu = Model.ChiBanDienTu ? (bool?)true : null })" />
+
+@section Scripts {
+    <script>
+        // Giữ lựa chọn loại tư liệu sau khi lọc
+        document.getElementById("loai").value = "@(Model.Loai.HasValue ? ((int)Model.Loai.Value).ToString() : "")";
+    </script>
+}

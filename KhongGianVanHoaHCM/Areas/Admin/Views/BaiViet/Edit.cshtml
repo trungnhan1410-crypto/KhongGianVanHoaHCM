@@ -1,0 +1,8 @@
+@model BaiViet
+@{
+    ViewData["Title"] = "Sửa bài viết";
+}
+<form asp-action="Edit" asp-route-id="@Model.MaBaiViet" method="post" enctype="multipart/form-data" class="ad-the p-4">
+    <partial name="_Form" model="Model" />
+</form>
+@section Scripts { <partial name="_SoanThao" /> }

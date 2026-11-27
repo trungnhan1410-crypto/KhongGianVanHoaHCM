@@ -1,0 +1,59 @@
+@model List<NguoiDungViewModel>
+@{
+    ViewData["Title"] = "Quản lý người dùng";
+}
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" style="width:260px" placeholder="Họ tên hoặc email..." />
+    <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-search"></i> Tìm</button>
+</form>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Họ tên</th><th>Email</th><th>Đối tượng / Đơn vị</th><th>Ngày tạo</th><th>Vai trò</th><th class="text-center">Trạng thái</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@u.HoTen</td>
+                    <td class="small">@u.Email</td>
+                    <td class="small">@u.LoaiThanhVien<div class="text-secondary">@u.DonVi</div></td>
+                    <td class="small">@u.NgayTao.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <form asp-action="PhanQuyen" asp-route-id="@u.Id" method="post" class="d-flex gap-1">
+                            <select name="vaiTro" class="form-select form-select-sm" style="width:auto">
+                                @foreach (var vt in VaiTro.TatCa)
+                                {
+                                    if (vt == u.VaiTro)
+                                    {
+                                        <option value="@vt" selected>@VaiTro.TenHienThi(vt)</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@vt">@VaiTro.TenHienThi(vt)</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary" title="Lưu vai trò"><i class="bi bi-check-lg"></i></button>
+                        </form>
+                    </td>
+                    <td class="text-center">
+                        @if (u.BiKhoa)
+                        {
+                            <span class="badge bg-danger">Đã khóa</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Hoạt động</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <form asp-action="KhoaMo" asp-route-id="@u.Id" method="post" data-xac-nhan="@(u.BiKhoa ? "Mở khóa" : "Khóa") tài khoản @(u.Email)?">
+                            <button type="submit" class="btn btn-sm @(u.BiKhoa ? "btn-outline-success" : "btn-outline-danger")">
+                                <i class="bi @(u.BiKhoa ? "bi-unlock" : "bi-lock")"></i> @(u.BiKhoa ? "Mở khóa" : "Khóa")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

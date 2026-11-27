@@ -1,0 +1,39 @@
+@model PaginatedList<SoCamTuong>
+@{
+    ViewData["Title"] = "Sổ cảm tưởng";
+    var hienThi = ViewBag.HienThi as bool?;
+}
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(hienThi == false ? "active bg-danger" : "")" asp-action="Index" asp-route-hienThi="false">Chờ duyệt</a></li>
+    <li class="nav-item"><a class="nav-link @(hienThi == true ? "active bg-danger" : "")" asp-action="Index" asp-route-hienThi="true">Đang hiển thị</a></li>
+    <li class="nav-item"><a class="nav-link @(hienThi == null ? "active bg-danger" : "")" asp-action="Index">Tất cả</a></li>
+</ul>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Thành viên</th><th>Cảm tưởng</th><th>Ngày viết</th><th class="text-center">Trạng thái</th><th></th></tr></thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-secondary py-4">Không có cảm tưởng.</td></tr>
+            }
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@(c.User?.HoTen)<div class="small text-secondary fw-normal">@(c.User?.DonVi)</div></td>
+                    <td style="max-width:460px;white-space:pre-line">@c.NoiDung</td>
+                    <td class="small text-nowrap">@c.NgayViet.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-center">@if (c.HienThi) { <span class="badge bg-success">Hiển thị</span> } else { <span class="badge bg-warning text-dark">Chờ duyệt</span> }</td>
+                    <td class="text-end text-nowrap">
+                        <form asp-action="AnHien" asp-route-id="@c.MaCamTuong" asp-route-hienThi="@hienThi" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm @(c.HienThi ? "btn-outline-secondary" : "btn-success")">@(c.HienThi ? "Ẩn" : "Duyệt")</button>
+                        </form>
+                        <form asp-action="Delete" asp-route-id="@c.MaCamTuong" asp-route-hienThi="@hienThi" method="post" class="d-inline" data-xac-nhan="Xóa cảm tưởng này?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model, new { hienThi })" />

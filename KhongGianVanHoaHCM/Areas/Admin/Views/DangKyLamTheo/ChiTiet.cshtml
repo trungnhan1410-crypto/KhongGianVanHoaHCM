@@ -1,0 +1,67 @@
+@model DangKyLamTheo
+@{
+    ViewData["Title"] = "Xử lý đăng ký làm theo";
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="ad-the p-4">
+            <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+                <div>
+                    <div class="fw-bold fs-5">@(Model.User?.HoTen)</div>
+                    <div class="small text-secondary">@(Model.User?.Email) · @(Model.User?.LoaiThanhVien) · @(Model.User?.DonVi)</div>
+                </div>
+                <span class="badge @Model.TrangThai.MauBadge() align-self-start">@Model.TrangThai.TenHienThi()</span>
+            </div>
+            <p class="mb-1"><strong>Năm học:</strong> @Model.NamHoc</p>
+            <p class="small text-secondary">Đăng ký ngày @Model.NgayDangKy.ToString("dd/MM/yyyy HH:mm")@(Model.NgayCapNhat.HasValue ? " · Cập nhật " + Model.NgayCapNhat.Value.ToString("dd/MM/yyyy HH:mm") : "")</p>
+            <h2 class="h6 fw-bold mt-3">Nội dung đăng ký</h2>
+            <p style="white-space:pre-line">@Model.NoiDungDangKy</p>
+            <h2 class="h6 fw-bold mt-3">Kết quả thực hiện (thành viên tự báo cáo)</h2>
+            <p style="white-space:pre-line" class="@(string.IsNullOrEmpty(Model.KetQuaThucHien) ? "text-secondary fst-italic" : "")">@(Model.KetQuaThucHien ?? "Chưa cập nhật.")</p>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <form asp-action="XuLy" asp-route-id="@Model.MaDangKy" method="post" class="ad-the p-4">
+            <h2 class="h6 fw-bold mb-3">Duyệt / Đánh giá</h2>
+            <div class="mb-3">
+                <label class="form-label" for="trangThai">Trạng thái</label>
+                <select class="form-select" id="trangThai" name="trangThai">
+                    @foreach (TrangThaiDangKy tt in Enum.GetValues(typeof(TrangThaiDangKy)))
+                    {
+                        if (Model.TrangThai == tt)
+                        {
+                            <option value="@tt" selected>@tt.TenHienThi()</option>
+                        }
+                        else
+                        {
+                            <option value="@tt">@tt.TenHienThi()</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="xepLoai">Xếp loại (khi hoàn thành)</label>
+                <select class="form-select" id="xepLoai" name="xepLoai">
+                    <option value="">-- Chưa xếp loại --</option>
+                    @foreach (var xl in HangSo.XepLoaiLamTheo)
+                    {
+                        if (Model.XepLoai == xl)
+                        {
+                            <option value="@xl" selected>@xl</option>
+                        }
+                        else
+                        {
+                            <option value="@xl">@xl</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="nhanXet">Nhận xét của đơn vị</label>
+                <textarea class="form-control" id="nhanXet" name="nhanXet" rows="4" maxlength="1000">@Model.NhanXet</textarea>
+            </div>
+            <button type="submit" class="btn btn-kg w-100"><i class="bi bi-check2-circle"></i> Lưu kết quả xử lý</button>
+            <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Quay lại</a>
+        </form>
+    </div>
+</div>

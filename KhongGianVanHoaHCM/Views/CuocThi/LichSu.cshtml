@@ -1,0 +1,41 @@
+@model List<LuotThi>
+@{
+    ViewData["Title"] = "Lịch sử thi";
+}
+<h1 class="h3 kg-tieu-de">Lịch sử thi của tôi</h1>
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">Bạn chưa tham gia cuộc thi nào. <a asp-action="Index">Xem các cuộc thi</a>.</div>
+}
+else
+{
+    <div class="table-responsive bg-white border rounded-3">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th>Cuộc thi</th><th>Bắt đầu</th><th>Thời gian làm</th><th class="text-center">Số câu đúng</th><th class="text-center">Điểm</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var l in Model)
+                {
+                    <tr>
+                        <td>@(l.CuocThi?.TenCuocThi)</td>
+                        <td>@l.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(l.ThoiGianLam.HasValue ? l.ThoiGianLam.Value.ToString("mm\\:ss") : "–")</td>
+                        <td class="text-center">@(l.DaNop ? $"{l.SoCauDung}/{l.TongSoCau}" : "–")</td>
+                        <td class="text-center fw-bold">@(l.DaNop ? l.Diem.ToString("0.##") : "Đang làm")</td>
+                        <td class="text-end">
+                            @if (l.DaNop)
+                            {
+                                <a asp-action="KetQua" asp-route-id="@l.MaLuotThi" class="btn btn-sm btn-outline-kg">Xem lại</a>
+                            }
+                            else
+                            {
+                                <a asp-action="LamBai" asp-route-id="@l.MaLuotThi" class="btn btn-sm btn-kg">Tiếp tục</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

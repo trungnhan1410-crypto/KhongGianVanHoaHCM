@@ -1,0 +1,24 @@
+@model Video
+<div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+<input type="hidden" asp-for="MaVideo" />
+<div class="mb-3">
+    <label asp-for="TieuDe" class="form-label fw-semibold"></label>
+    <input asp-for="TieuDe" class="form-control" />
+    <span asp-validation-for="TieuDe" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="LienKetYoutube" class="form-label fw-semibold"></label>
+    <input asp-for="LienKetYoutube" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+    <span asp-validation-for="LienKetYoutube" class="text-danger small"></span>
+    <div class="form-text">Dán liên kết video YouTube (dạng watch?v=, youtu.be/ hoặc embed/).</div>
+</div>
+<div class="mb-3">
+    <label asp-for="ThoiLuong" class="form-label fw-semibold"></label>
+    <input asp-for="ThoiLuong" class="form-control" placeholder="Ví dụ: 12:35" style="max-width:200px" />
+</div>
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label fw-semibold"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+</div>
+<button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>

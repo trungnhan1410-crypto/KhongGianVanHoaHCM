@@ -1,0 +1,25 @@
+@model BaiViet
+<div class="kg-the position-relative">
+    @if (!string.IsNullOrEmpty(Model.AnhDaiDien))
+    {
+        <img src="@Model.AnhDaiDien" class="kg-anh" alt="@Model.TieuDe" loading="lazy" />
+    }
+    else
+    {
+        <div class="kg-anh-trong"><i class="bi bi-star-fill"></i></div>
+    }
+    <div class="p-3">
+        @if (Model.ChuyenMuc != null)
+        {
+            <span class="badge bg-kg-nhat text-kg mb-2">@Model.ChuyenMuc.TenChuyenMuc</span>
+        }
+        <h3 class="h5 font-serif mb-2">
+            <a class="stretched-link" asp-area="" asp-controller="BaiViet" asp-action="ChiTiet" asp-route-id="@Model.MaBaiViet">@Model.TieuDe</a>
+        </h3>
+        @if (!string.IsNullOrEmpty(Model.TomTat))
+        {
+            <p class="small text-secondary mb-2">@Model.TomTat</p>
+        }
+        <div class="kg-meta"><i class="bi bi-calendar3"></i> @Model.NgayDang.ToString("dd/MM/yyyy") &nbsp; <i class="bi bi-eye"></i> @Model.LuotXem</div>
+    </div>
+</div>

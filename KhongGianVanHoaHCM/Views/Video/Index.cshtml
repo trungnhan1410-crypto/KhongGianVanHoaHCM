@@ -1,0 +1,27 @@
+@model PaginatedList<Video>
+@{
+    ViewData["Title"] = "Video tư liệu";
+}
+<h1 class="h3 kg-tieu-de">Video tư liệu</h1>
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">Video tư liệu đang được cập nhật.</div>
+}
+<div class="row g-4">
+    @foreach (var v in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="kg-the position-relative">
+                <div class="position-relative">
+                    <img src="@YoutubeHelper.AnhThumbnail(v.MaYoutube)" class="kg-anh" alt="@v.TieuDe" loading="lazy" />
+                    <i class="bi bi-play-circle-fill position-absolute top-50 start-50 translate-middle text-white" style="font-size:3rem;opacity:.85"></i>
+                </div>
+                <div class="p-3">
+                    <h2 class="h6 mb-1"><a class="stretched-link" asp-action="Xem" asp-route-id="@v.MaVideo">@v.TieuDe</a></h2>
+                    <div class="kg-meta">@v.NgayDang.ToString("dd/MM/yyyy") · @v.LuotXem lượt xem @(v.ThoiLuong != null ? "· " + v.ThoiLuong : "")</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model)" />

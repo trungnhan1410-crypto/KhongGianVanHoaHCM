@@ -1,0 +1,9 @@
+@{
+    var ma = (int)(ViewBag.MaLoi ?? 0);
+    ViewData["Title"] = ma == 404 ? "Không tìm thấy trang" : "Lỗi";
+}
+<div class="text-center py-5">
+    <div class="display-1 font-serif text-kg fw-bold">@ma</div>
+    <h1 class="h4 font-serif">@(ma == 404 ? "Không tìm thấy nội dung bạn yêu cầu" : ma == 403 ? "Bạn không có quyền truy cập" : "Đã có lỗi xảy ra")</h1>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-kg mt-3">Về trang chủ</a>
+</div>

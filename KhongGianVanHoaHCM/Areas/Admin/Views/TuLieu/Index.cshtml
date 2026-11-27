@@ -1,0 +1,52 @@
+@model PaginatedList<TuLieu>
+@{
+    ViewData["Title"] = "Tủ sách điện tử";
+    var loai = ViewBag.Loai as LoaiTuLieu?;
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+    <form asp-action="Index" method="get" class="d-flex flex-wrap gap-2">
+        <select name="loai" class="form-select form-select-sm" style="width:auto">
+            <option value="">-- Tất cả loại --</option>
+            @foreach (LoaiTuLieu l in Enum.GetValues(typeof(LoaiTuLieu)))
+            {
+                if (loai == l)
+                {
+                    <option value="@((int)l)" selected>@l.TenHienThi()</option>
+                }
+                else
+                {
+                    <option value="@((int)l)">@l.TenHienThi()</option>
+                }
+            }
+        </select>
+        <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" style="width:220px" placeholder="Tên tư liệu, tác giả..." />
+        <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-search"></i> Lọc</button>
+    </form>
+    <a asp-action="Create" class="btn btn-kg"><i class="bi bi-plus-lg"></i> Thêm tư liệu</a>
+</div>
+
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Tên tư liệu</th><th>Loại</th><th>Tác giả</th><th>Năm</th><th class="text-center">PDF</th><th class="text-center">Lượt đọc</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var tl in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@tl.TenTuLieu</td>
+                    <td class="small">@tl.Loai.TenHienThi()</td>
+                    <td class="small">@(tl.TacGia ?? tl.NhaXuatBan)</td>
+                    <td>@tl.NamXuatBan</td>
+                    <td class="text-center">@if (tl.CoBanDienTu) { <i class="bi bi-file-earmark-pdf-fill text-danger"></i> } else { <span class="text-secondary">–</span> }</td>
+                    <td class="text-center">@tl.LuotXem</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@tl.MaTuLieu" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@tl.MaTuLieu" method="post" class="d-inline" data-xac-nhan="Xóa tư liệu này (kể cả tệp PDF)?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model, new { tuKhoa = (string?)ViewBag.TuKhoa, loai = loai.HasValue ? (int?)loai.Value : null })" />

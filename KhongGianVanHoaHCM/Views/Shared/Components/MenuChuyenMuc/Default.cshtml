@@ -1,0 +1,7 @@
+@model List<ChuyenMuc>
+<li><a class="dropdown-item fw-semibold" asp-area="" asp-controller="BaiViet" asp-action="Index"><i class="bi bi-grid"></i> Tất cả bài viết</a></li>
+<li><hr class="dropdown-divider" /></li>
+@foreach (var cm in Model)
+{
+    <li><a class="dropdown-item" asp-area="" asp-controller="BaiViet" asp-action="Index" asp-route-chuyenMuc="@cm.MaChuyenMuc">@cm.TenChuyenMuc</a></li>
+}

@@ -1,0 +1,13 @@
+@model TuLieu
+@if (!string.IsNullOrEmpty(Model.AnhBia))
+{
+    <img src="@Model.AnhBia" class="kg-bia-anh" alt="@Model.TenTuLieu" loading="lazy" />
+}
+else
+{
+    <div class="kg-bia loai-@((int)Model.Loai)">
+        <div class="small"><i class="bi bi-star-fill"></i> @Model.Loai.TenHienThi()</div>
+        <div class="ten">@Model.TenTuLieu</div>
+        <div class="tac-gia">@(Model.TacGia ?? Model.NhaXuatBan)@(Model.NamXuatBan.HasValue ? " · " + Model.NamXuatBan : "")</div>
+    </div>
+}

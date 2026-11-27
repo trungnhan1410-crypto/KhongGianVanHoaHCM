@@ -1,0 +1,29 @@
+@model List<SuKien>
+@{
+    ViewData["Title"] = "Biên niên sự kiện";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h1 class="h3 kg-tieu-de">Biên niên cuộc đời và sự nghiệp Chủ tịch Hồ Chí Minh</h1>
+        <p class="text-secondary mb-4">Những dấu mốc tiêu biểu từ năm 1890 đến nay, sắp xếp theo trình tự thời gian.</p>
+        @if (!Model.Any())
+        {
+            <div class="alert alert-light border">Chưa có sự kiện.</div>
+        }
+        <div class="kg-timeline">
+            @foreach (var sk in Model)
+            {
+                <div class="muc">
+                    <div class="nam">@sk.ThoiGian</div>
+                    <div class="noi-dung mt-1">
+                        <h2 class="h6 fw-bold mb-1">@sk.TieuDe</h2>
+                        @if (!string.IsNullOrEmpty(sk.MoTa))
+                        {
+                            <p class="mb-0">@sk.MoTa</p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

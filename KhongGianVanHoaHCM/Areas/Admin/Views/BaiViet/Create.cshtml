@@ -1,0 +1,8 @@
+@model BaiViet
+@{
+    ViewData["Title"] = "Viết bài mới";
+}
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="ad-the p-4">
+    <partial name="_Form" model="Model" />
+</form>
+@section Scripts { <partial name="_SoanThao" /> }

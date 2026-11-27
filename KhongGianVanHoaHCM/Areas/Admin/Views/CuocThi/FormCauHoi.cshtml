@@ -1,0 +1,53 @@
+@model CauHoi
+@{
+    var cuocThi = ViewBag.CuocThi as CuocThi;
+    var laThem = Model.MaCauHoi == 0;
+    ViewData["Title"] = laThem ? "Thêm câu hỏi" : "Sửa câu hỏi";
+}
+<p class="text-secondary">Cuộc thi: <strong>@(cuocThi?.TenCuocThi)</strong></p>
+<form asp-action="@(laThem ? "ThemCauHoi" : "SuaCauHoi")" asp-route-id="@(laThem ? Model.MaCuocThi.ToString() : Model.MaCauHoi.ToString())" method="post" class="ad-the p-4" style="max-width:900px">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <input type="hidden" asp-for="MaCauHoi" />
+    <input type="hidden" asp-for="MaCuocThi" />
+    <div class="mb-3">
+        <label asp-for="NoiDung" class="form-label fw-semibold"></label>
+        <textarea asp-for="NoiDung" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="NoiDung" class="text-danger small"></span>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="PhuongAnA" class="form-label fw-semibold"></label>
+            <input asp-for="PhuongAnA" class="form-control" />
+            <span asp-validation-for="PhuongAnA" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PhuongAnB" class="form-label fw-semibold"></label>
+            <input asp-for="PhuongAnB" class="form-control" />
+            <span asp-validation-for="PhuongAnB" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PhuongAnC" class="form-label fw-semibold"></label>
+            <input asp-for="PhuongAnC" class="form-control" />
+            <span asp-validation-for="PhuongAnC" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PhuongAnD" class="form-label fw-semibold"></label>
+            <input asp-for="PhuongAnD" class="form-control" />
+            <span asp-validation-for="PhuongAnD" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label asp-for="DapAnDung" class="form-label fw-semibold"></label>
+            <select asp-for="DapAnDung" class="form-select" asp-items="@(new SelectList(new[] { "A", "B", "C", "D" }))"></select>
+            <span asp-validation-for="DapAnDung" class="text-danger small"></span>
+        </div>
+        <div class="col-md-9">
+            <label asp-for="GiaiThich" class="form-label fw-semibold"></label>
+            <input asp-for="GiaiThich" class="form-control" placeholder="Hiển thị cho thí sinh khi xem lại bài (không bắt buộc)" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu câu hỏi</button>
+    <a asp-action="DanhSachCauHoi" asp-route-id="@Model.MaCuocThi" class="btn btn-outline-secondary">Hủy</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

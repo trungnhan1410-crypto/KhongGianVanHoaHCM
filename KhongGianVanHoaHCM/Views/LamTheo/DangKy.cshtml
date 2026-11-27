@@ -1,0 +1,28 @@
+@model DangKyLamTheo
+@{
+    ViewData["Title"] = "Đăng ký làm theo";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 kg-tieu-de">Đăng ký học tập và làm theo Bác</h1>
+        <form asp-action="DangKy" method="post" class="bg-white border rounded-3 p-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="NamHoc" class="form-label fw-semibold"></label>
+                <input asp-for="NamHoc" class="form-control" placeholder="Ví dụ: 2026-2027" />
+                <span asp-validation-for="NamHoc" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NoiDungDangKy" class="form-label fw-semibold"></label>
+                <textarea asp-for="NoiDungDangKy" class="form-control" rows="7"
+                          placeholder="Ghi rõ những việc làm cụ thể, ví dụ:&#10;1. Chăm chỉ học tập, trung thực trong thi cử&#10;2. Tham gia hoạt động tình nguyện&#10;3. Sống giản dị, tiết kiệm"></textarea>
+                <span asp-validation-for="NoiDungDangKy" class="text-danger small"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-kg"><i class="bi bi-send"></i> Gửi đăng ký</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

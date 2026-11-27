@@ -1,0 +1,32 @@
+@model PaginatedList<HinhAnh>
+@{
+    ViewData["Title"] = "Thư viện ảnh";
+}
+<div class="d-flex justify-content-end mb-3">
+    <a asp-action="Create" class="btn btn-kg"><i class="bi bi-cloud-upload"></i> Tải ảnh lên</a>
+</div>
+@if (!Model.Any())
+{
+    <div class="ad-the p-4 text-center text-secondary">Chưa có ảnh. Hãy tải ảnh tư liệu, ảnh hoạt động lên thư viện.</div>
+}
+<div class="row g-3">
+    @foreach (var ha in Model)
+    {
+        <div class="col-6 col-md-4 col-xl-3">
+            <div class="ad-the overflow-hidden h-100">
+                <img src="@ha.DuongDan" alt="@ha.TieuDe" style="width:100%;aspect-ratio:4/3;object-fit:cover" />
+                <div class="p-2">
+                    <div class="small fw-semibold">@ha.TieuDe</div>
+                    <div class="small text-secondary">@ha.ChuDe · @ha.NgayDang.ToString("dd/MM/yyyy")</div>
+                    <div class="mt-2 d-flex gap-1">
+                        <a asp-action="Edit" asp-route-id="@ha.MaHinhAnh" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@ha.MaHinhAnh" method="post" data-xac-nhan="Xóa ảnh này?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model)" />

@@ -1,0 +1,27 @@
+@model ChuyenMuc
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="MaChuyenMuc" />
+<div class="mb-3">
+    <label asp-for="TenChuyenMuc" class="form-label fw-semibold"></label>
+    <input asp-for="TenChuyenMuc" class="form-control" />
+    <span asp-validation-for="TenChuyenMuc" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MoTa" class="form-label fw-semibold"></label>
+    <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label asp-for="ThuTu" class="form-label fw-semibold"></label>
+        <input asp-for="ThuTu" class="form-control" />
+        <span asp-validation-for="ThuTu" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input asp-for="HienThi" class="form-check-input" />
+            <label asp-for="HienThi" class="form-check-label"></label>
+        </div>
+    </div>
+</div>
+<button type="submit" class="btn btn-kg"><i class="bi bi-save"></i> Lưu</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>

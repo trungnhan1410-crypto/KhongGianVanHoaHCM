@@ -1,0 +1,8 @@
+@* Trình soạn thảo văn bản CKEditor 5 (bản Classic, nạp từ CDN) cho ô Nội dung *@
+<partial name="_ValidationScriptsPartial" />
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+<script>
+    ClassicEditor.create(document.querySelector("#NoiDung"), {
+        toolbar: ["heading", "|", "bold", "italic", "link", "bulletedList", "numberedList", "blockQuote", "insertTable", "|", "undo", "redo"]
+    }).catch(function (loi) { console.error(loi); });
+</script>

@@ -1,0 +1,51 @@
+@model BaiVietIndexViewModel
+@{
+    ViewData["Title"] = Model.ChuyenMucDangXem?.TenChuyenMuc ?? "Bài viết";
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h1 class="h3 kg-tieu-de">@(Model.ChuyenMucDangXem?.TenChuyenMuc ?? "Tất cả bài viết")</h1>
+        @if (Model.ChuyenMucDangXem?.MoTa != null)
+        {
+            <p class="text-secondary">@Model.ChuyenMucDangXem.MoTa</p>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.TuKhoa))
+        {
+            <p>Kết quả tìm kiếm cho "<strong>@Model.TuKhoa</strong>": @Model.BaiViets.TongSoMuc bài viết.</p>
+        }
+
+        @if (!Model.BaiViets.Any())
+        {
+            <div class="alert alert-light border">Chưa có bài viết phù hợp.</div>
+        }
+        <div class="row g-4">
+            @foreach (var bv in Model.BaiViets)
+            {
+                <div class="col-md-6"><partial name="_TheBaiViet" model="bv" /></div>
+            }
+        </div>
+        <partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model.BaiViets, new { chuyenMuc = Model.ChuyenMuc, tuKhoa = Model.TuKhoa })" />
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="kg-the p-3 mb-4">
+            <form asp-action="Index" method="get">
+                <input type="hidden" name="chuyenMuc" value="@Model.ChuyenMuc" />
+                <label class="form-label fw-semibold" for="tuKhoa">Tìm trong @(Model.ChuyenMucDangXem?.TenChuyenMuc ?? "tất cả bài viết")</label>
+                <div class="input-group">
+                    <input class="form-control" id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" placeholder="Nhập từ khóa..." />
+                    <button class="btn btn-kg" type="submit"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
+        </div>
+        <div class="kg-the p-3">
+            <h2 class="h6 fw-bold text-kg mb-3"><i class="bi bi-fire"></i> Đọc nhiều nhất</h2>
+            <ol class="mb-0 ps-3">
+                @foreach (var bv in Model.XemNhieu)
+                {
+                    <li class="mb-2"><a asp-action="ChiTiet" asp-route-id="@bv.MaBaiViet" class="text-decoration-none">@bv.TieuDe</a> <span class="kg-meta">(@bv.LuotXem lượt xem)</span></li>
+                }
+            </ol>
+        </div>
+    </aside>
+</div>

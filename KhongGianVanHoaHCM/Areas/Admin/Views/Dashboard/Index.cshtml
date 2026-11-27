@@ -1,0 +1,120 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="ad-chi-so do d-flex justify-content-between align-items-center">
+            <div><div class="so">@Model.TongBaiViet</div><div>Bài viết · @Model.TongLuotXemBaiViet lượt xem</div></div><i class="bi bi-journal-text"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ad-chi-so vang d-flex justify-content-between align-items-center">
+            <div><div class="so">@Model.TongTuLieu</div><div>Tư liệu · @Model.TongHinhAnh ảnh · @Model.TongVideo video</div></div><i class="bi bi-book"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ad-chi-so xanh d-flex justify-content-between align-items-center">
+            <div><div class="so">@Model.TongThanhVien</div><div>Thành viên</div></div><i class="bi bi-people"></i>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="ad-chi-so lam d-flex justify-content-between align-items-center">
+            <div><div class="so">@Model.TongLuotThi</div><div>Lượt thi · ĐTB @Model.DiemTrungBinh.ToString("0.00")</div></div><i class="bi bi-trophy"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a asp-controller="BinhLuan" asp-action="Index" class="ad-the p-3 d-flex justify-content-between text-decoration-none text-dark">
+            <span><i class="bi bi-chat-left-text text-danger"></i> Bình luận chờ duyệt</span><span class="badge bg-danger align-self-center">@Model.BinhLuanChoDuyet</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="DangKyLamTheo" asp-action="Index" asp-route-trangThai="ChoDuyet" class="ad-the p-3 d-flex justify-content-between text-decoration-none text-dark">
+            <span><i class="bi bi-journal-check text-warning"></i> Đăng ký làm theo chờ duyệt</span><span class="badge bg-warning text-dark align-self-center">@Model.DangKyChoDuyet</span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="SoCamTuong" asp-action="Index" asp-route-hienThi="false" class="ad-the p-3 d-flex justify-content-between text-decoration-none text-dark">
+            <span><i class="bi bi-pen text-primary"></i> Cảm tưởng chờ duyệt</span><span class="badge bg-primary align-self-center">@Model.CamTuongChoDuyet</span>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-7">
+        <div class="ad-the p-3 h-100">
+            <h2 class="h6 fw-bold">Lượt thi trắc nghiệm 6 tháng gần nhất</h2>
+            <canvas id="bieuDoLuotThi" height="140"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="ad-the p-3 h-100">
+            <h2 class="h6 fw-bold">Bài viết theo chuyên mục</h2>
+            <canvas id="bieuDoChuyenMuc" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="ad-the p-3 h-100">
+            <h2 class="h6 fw-bold">Bài viết xem nhiều nhất</h2>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Tiêu đề</th><th>Chuyên mục</th><th class="text-end">Lượt xem</th></tr></thead>
+                <tbody>
+                    @foreach (var bv in Model.BaiXemNhieu)
+                    {
+                        <tr><td>@bv.TieuDe</td><td class="small">@(bv.ChuyenMuc?.TenChuyenMuc)</td><td class="text-end">@bv.LuotXem</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="ad-the p-3 h-100">
+            <h2 class="h6 fw-bold">Lượt thi mới nhất</h2>
+            @if (!Model.LuotThiMoi.Any())
+            {
+                <p class="small text-secondary mb-0">Chưa có lượt thi.</p>
+            }
+            else
+            {
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Thí sinh</th><th>Cuộc thi</th><th class="text-end">Điểm</th></tr></thead>
+                    <tbody>
+                        @foreach (var l in Model.LuotThiMoi)
+                        {
+                            <tr><td>@(l.User?.HoTen)</td><td class="small">@(l.CuocThi?.TenCuocThi)</td><td class="text-end fw-bold">@l.Diem.ToString("0.##")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        new Chart(document.getElementById("bieuDoLuotThi"), {
+            type: "bar",
+            data: {
+                labels: @Json.Serialize(Model.LuotThiTheoThang.Select(x => x.Nhan)),
+                datasets: [{ label: "Lượt thi", data: @Json.Serialize(Model.LuotThiTheoThang.Select(x => x.GiaTri)), backgroundColor: "#a61c1c", borderRadius: 6 }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+        new Chart(document.getElementById("bieuDoChuyenMuc"), {
+            type: "doughnut",
+            data: {
+                labels: @Json.Serialize(Model.BaiVietTheoChuyenMuc.Select(x => x.Nhan)),
+                datasets: [{ data: @Json.Serialize(Model.BaiVietTheoChuyenMuc.Select(x => x.GiaTri)),
+                             backgroundColor: ["#a61c1c", "#e8b33a", "#1f6f5c", "#1f4e79", "#7a4f9c", "#8c6239", "#5c6b73"] }]
+            },
+            options: { plugins: { legend: { position: "bottom" } } }
+        });
+    </script>
+}

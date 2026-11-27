@@ -1,0 +1,52 @@
+@model List<DangKyLamTheo>
+@{
+    ViewData["Title"] = "Đăng ký làm theo lời Bác";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center">
+    <h1 class="h3 kg-tieu-de flex-grow-1">Học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh</h1>
+    <a asp-action="DangKy" class="btn btn-kg mb-3"><i class="bi bi-plus-lg"></i> Đăng ký mới</a>
+</div>
+<p class="text-secondary">Mỗi năm học, thành viên đăng ký những việc làm cụ thể để học tập và làm theo Bác; sau khi được duyệt, cập nhật kết quả thực hiện để đơn vị đánh giá, xếp loại.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">Bạn chưa có bản đăng ký nào.</div>
+}
+@foreach (var dk in Model)
+{
+    <div class="bg-white border rounded-3 p-4 mb-3">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+            <div><strong>Năm học @dk.NamHoc</strong> <span class="kg-meta">· Đăng ký ngày @dk.NgayDangKy.ToString("dd/MM/yyyy")</span></div>
+            <div>
+                <span class="badge @dk.TrangThai.MauBadge()">@dk.TrangThai.TenHienThi()</span>
+                @if (!string.IsNullOrEmpty(dk.XepLoai))
+                {
+                    <span class="badge bg-warning text-dark">Xếp loại: @dk.XepLoai</span>
+                }
+            </div>
+        </div>
+        <h2 class="h6 fw-bold text-kg mt-3">Nội dung đăng ký</h2>
+        <p style="white-space:pre-line" class="mb-2">@dk.NoiDungDangKy</p>
+        @if (!string.IsNullOrEmpty(dk.KetQuaThucHien))
+        {
+            <h2 class="h6 fw-bold text-kg">Kết quả thực hiện</h2>
+            <p style="white-space:pre-line" class="mb-2">@dk.KetQuaThucHien</p>
+        }
+        @if (!string.IsNullOrEmpty(dk.NhanXet))
+        {
+            <div class="alert alert-light border small mb-2"><i class="bi bi-chat-quote"></i> <strong>Nhận xét của đơn vị:</strong> @dk.NhanXet</div>
+        }
+        <div class="d-flex gap-2">
+            @if (dk.TrangThai == TrangThaiDangKy.DaDuyet)
+            {
+                <a asp-action="CapNhat" asp-route-id="@dk.MaDangKy" class="btn btn-sm btn-kg"><i class="bi bi-pencil"></i> Cập nhật kết quả</a>
+            }
+            @if (dk.TrangThai == TrangThaiDangKy.ChoDuyet)
+            {
+                <form asp-action="Huy" asp-route-id="@dk.MaDangKy" method="post" data-xac-nhan="Hủy bản đăng ký này?">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i> Hủy đăng ký</button>
+                </form>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,39 @@
+@model PaginatedList<BinhLuan>
+@{
+    ViewData["Title"] = "Duyệt bình luận";
+    var trangThai = ViewBag.TrangThai as string;
+}
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(trangThai == "cho-duyet" ? "active bg-danger" : "")" asp-action="Index" asp-route-trangThai="cho-duyet">Chờ duyệt</a></li>
+    <li class="nav-item"><a class="nav-link @(trangThai == "da-duyet" ? "active bg-danger" : "")" asp-action="Index" asp-route-trangThai="da-duyet">Đã duyệt</a></li>
+    <li class="nav-item"><a class="nav-link @(trangThai == "tat-ca" ? "active bg-danger" : "")" asp-action="Index" asp-route-trangThai="tat-ca">Tất cả</a></li>
+</ul>
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Thành viên</th><th>Nội dung</th><th>Bài viết</th><th>Thời gian</th><th></th></tr></thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="text-center text-secondary py-4">Không có bình luận.</td></tr>
+            }
+            @foreach (var bl in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@(bl.User?.HoTen)</td>
+                    <td style="max-width:420px">@bl.NoiDung</td>
+                    <td class="small"><a asp-area="" asp-controller="BaiViet" asp-action="ChiTiet" asp-route-id="@bl.MaBaiViet" target="_blank">@(bl.BaiViet?.TieuDe)</a></td>
+                    <td class="small text-nowrap">@bl.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-end text-nowrap">
+                        <form asp-action="Duyet" asp-route-id="@bl.MaBinhLuan" asp-route-trangThai="@trangThai" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm @(bl.DaDuyet ? "btn-outline-secondary" : "btn-success")">@(bl.DaDuyet ? "Ẩn" : "Duyệt")</button>
+                        </form>
+                        <form asp-action="Delete" asp-route-id="@bl.MaBinhLuan" asp-route-trangThai="@trangThai" method="post" class="d-inline" data-xac-nhan="Xóa bình luận này?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model, new { trangThai })" />

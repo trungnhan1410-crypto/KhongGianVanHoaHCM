@@ -1,0 +1,28 @@
+@model HinhAnh
+@{
+    ViewData["Title"] = "Tải ảnh lên thư viện";
+}
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="ad-the p-4" style="max-width:760px">
+    <div asp-validation-summary="All" class="text-danger small"></div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold" for="files">Chọn ảnh (có thể chọn nhiều ảnh)</label>
+        <input type="file" name="files" id="files" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" multiple required />
+        <div class="form-text">Mỗi ảnh tối đa 5 MB.</div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TieuDe" class="form-label fw-semibold"></label>
+        <input asp-for="TieuDe" class="form-control" />
+        <span asp-validation-for="TieuDe" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ChuDe" class="form-label fw-semibold"></label>
+        <input asp-for="ChuDe" class="form-control" placeholder="Ví dụ: Ảnh tư liệu, Hoạt động sinh viên, Đền thờ Bác Long Đức" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="MoTa" class="form-label fw-semibold"></label>
+        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-kg"><i class="bi bi-cloud-upload"></i> Tải lên</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,63 @@
+@model PaginatedList<HinhAnh>
+@{
+    ViewData["Title"] = "Thư viện ảnh";
+    var chuDe = ViewBag.ChuDe as string;
+    var dsChuDe = ViewBag.DanhSachChuDe as List<string> ?? new List<string>();
+}
+<h1 class="h3 kg-tieu-de">Thư viện ảnh</h1>
+
+@if (dsChuDe.Any())
+{
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(chuDe) ? "btn-kg" : "btn-outline-kg")">Tất cả</a>
+        @foreach (var cd in dsChuDe)
+        {
+            <a asp-action="Index" asp-route-chuDe="@cd" class="btn btn-sm @(cd == chuDe ? "btn-kg" : "btn-outline-kg")">@cd</a>
+        }
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">Thư viện ảnh đang được cập nhật.</div>
+}
+<div class="row g-3">
+    @foreach (var ha in Model)
+    {
+        <div class="col-6 col-md-4 col-lg-3">
+            <figure class="mb-0">
+                <img src="@ha.DuongDan" class="kg-anh-luoi" alt="@ha.TieuDe" loading="lazy"
+                     data-bs-toggle="modal" data-bs-target="#xemAnh" data-tieu-de="@ha.TieuDe" data-mo-ta="@ha.MoTa" />
+                <figcaption class="small mt-1 fw-semibold">@ha.TieuDe</figcaption>
+            </figure>
+        </div>
+    }
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model, new { chuDe })" />
+
+<div class="modal fade" id="xemAnh" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="xemAnhTieuDe"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="xemAnhAnh" src="" alt="" class="img-fluid rounded" />
+                <p id="xemAnhMoTa" class="mt-3 mb-0 text-secondary"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("xemAnh").addEventListener("show.bs.modal", function (e) {
+            var anh = e.relatedTarget;
+            document.getElementById("xemAnhAnh").src = anh.src;
+            document.getElementById("xemAnhAnh").alt = anh.alt;
+            document.getElementById("xemAnhTieuDe").textContent = anh.dataset.tieuDe || "";
+            document.getElementById("xemAnhMoTa").textContent = anh.dataset.moTa || "";
+        });
+    </script>
+}

@@ -1,0 +1,32 @@
+/* ===== Trang quản trị ===== */
+:root { --ad-do: #a61c1c; --ad-do-dam: #7a1010; --ad-vang: #e8b33a; --ad-nen: #f5f6f8; }
+
+body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--ad-nen); }
+
+.ad-sidebar { width: 250px; min-height: 100vh; background: #2b1d1d; color: #e9dcd0; flex-shrink: 0; }
+.ad-sidebar .ad-brand { padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; text-decoration: none; display: block; }
+.ad-sidebar .ad-brand i { color: var(--ad-vang); }
+.ad-sidebar .ad-nhom { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #a8968a; padding: 1rem 1.25rem .35rem; }
+.ad-sidebar .nav-link { color: #e9dcd0; padding: .55rem 1.25rem; border-left: 3px solid transparent; display: flex; align-items: center; gap: .6rem; }
+.ad-sidebar .nav-link:hover { background: rgba(255,255,255,.05); color: #fff; }
+.ad-sidebar .nav-link.active { background: rgba(232,179,58,.12); border-left-color: var(--ad-vang); color: #fff; }
+
+.ad-topbar { background: #fff; border-bottom: 1px solid #e6e1dc; }
+.ad-the { background: #fff; border: 1px solid #ebe6e1; border-radius: .75rem; }
+.ad-chi-so { border-radius: .75rem; padding: 1.1rem 1.25rem; color: #fff; }
+.ad-chi-so .so { font-size: 1.8rem; font-weight: 700; }
+.ad-chi-so i { font-size: 2rem; opacity: .5; }
+.ad-chi-so.do { background: linear-gradient(135deg, #a61c1c, #d64541); }
+.ad-chi-so.vang { background: linear-gradient(135deg, #c7891a, #e8b33a); }
+.ad-chi-so.xanh { background: linear-gradient(135deg, #1f6f5c, #2ea383); }
+.ad-chi-so.lam { background: linear-gradient(135deg, #1f4e79, #3a7bbf); }
+
+.table thead th { background: #faf6f2; font-weight: 600; white-space: nowrap; }
+.btn-kg { background: var(--ad-do); border-color: var(--ad-do); color: #fff; }
+.btn-kg:hover { background: var(--ad-do-dam); color: #fff; }
+.anh-nho { width: 64px; height: 48px; object-fit: cover; border-radius: .35rem; }
+
+@media (max-width: 991.98px) {
+    .ad-sidebar { position: fixed; left: -260px; z-index: 1040; transition: left .2s; }
+    .ad-sidebar.mo { left: 0; }
+}

@@ -1,0 +1,69 @@
+@model PaginatedList<DangKyLamTheo>
+@{
+    ViewData["Title"] = "Đăng ký học tập và làm theo";
+    var trangThai = ViewBag.TrangThai as TrangThaiDangKy?;
+    var namHoc = ViewBag.NamHoc as string;
+    var dsNamHoc = ViewBag.DsNamHoc as List<string> ?? new List<string>();
+}
+<form asp-action="Index" method="get" class="d-flex flex-wrap gap-2 mb-3">
+    <select name="trangThai" class="form-select form-select-sm" style="width:auto">
+        <option value="">-- Mọi trạng thái --</option>
+        @foreach (TrangThaiDangKy tt in Enum.GetValues(typeof(TrangThaiDangKy)))
+        {
+            if (trangThai == tt)
+            {
+                <option value="@tt" selected>@tt.TenHienThi()</option>
+            }
+            else
+            {
+                <option value="@tt">@tt.TenHienThi()</option>
+            }
+        }
+    </select>
+    <select name="namHoc" class="form-select form-select-sm" style="width:auto">
+        <option value="">-- Mọi năm học --</option>
+        @foreach (var nh in dsNamHoc)
+        {
+            if (nh == namHoc)
+            {
+                <option value="@nh" selected>@nh</option>
+            }
+            else
+            {
+                <option value="@nh">@nh</option>
+            }
+        }
+    </select>
+    <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control form-control-sm" style="width:220px" placeholder="Họ tên, đơn vị..." />
+    <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-funnel"></i> Lọc</button>
+</form>
+
+<div class="ad-the table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Thành viên</th><th>Năm học</th><th>Nội dung đăng ký</th><th>Ngày đăng ký</th><th class="text-center">Trạng thái</th><th></th></tr></thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-secondary py-4">Không có bản đăng ký phù hợp.</td></tr>
+            }
+            @foreach (var dk in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@(dk.User?.HoTen)<div class="small text-secondary fw-normal">@(dk.User?.DonVi)</div></td>
+                    <td>@dk.NamHoc</td>
+                    <td class="small" style="max-width:380px">@(dk.NoiDungDangKy.Length > 140 ? dk.NoiDungDangKy.Substring(0, 140) + "…" : dk.NoiDungDangKy)</td>
+                    <td class="small">@dk.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                    <td class="text-center">
+                        <span class="badge @dk.TrangThai.MauBadge()">@dk.TrangThai.TenHienThi()</span>
+                        @if (!string.IsNullOrEmpty(dk.XepLoai))
+                        {
+                            <div class="small mt-1">@dk.XepLoai</div>
+                        }
+                    </td>
+                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@dk.MaDangKy" class="btn btn-sm btn-kg">Xử lý</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_PhanTrang" model="PhanTrangViewModel.Tao(Model, new { trangThai, namHoc, tuKhoa = (string?)ViewBag.TuKhoa })" />

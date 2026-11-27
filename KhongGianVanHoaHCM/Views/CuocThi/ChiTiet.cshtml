@@ -1,0 +1,107 @@
+@model CuocThiChiTietViewModel
+@{
+    var ct = Model.CuocThi;
+    ViewData["Title"] = ct.TenCuocThi;
+    var soLuotDaDung = Model.LuotThiCuaToi.Count;
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="bg-white border rounded-3 p-4">
+            <h1 class="h3 font-serif text-kg">@ct.TenCuocThi</h1>
+            <div class="row g-3 my-2 text-center">
+                <div class="col-4"><div class="kg-thong-ke"><div class="so">@ct.SoCauHoi</div><div class="small">câu hỏi/lượt</div></div></div>
+                <div class="col-4"><div class="kg-thong-ke"><div class="so">@ct.ThoiGianLamBai</div><div class="small">phút</div></div></div>
+                <div class="col-4"><div class="kg-thong-ke"><div class="so">@ct.SoLanThiToiDa</div><div class="small">lượt tối đa</div></div></div>
+            </div>
+            <p class="mb-1"><i class="bi bi-calendar-range"></i> Thời gian: <strong>@ct.NgayBatDau.ToString("dd/MM/yyyy HH:mm")</strong> đến <strong>@ct.NgayKetThuc.ToString("dd/MM/yyyy HH:mm")</strong></p>
+            @if (!string.IsNullOrEmpty(ct.MoTa))
+            {
+                <h2 class="h6 fw-bold mt-3">Thể lệ</h2>
+                <p style="white-space:pre-line">@ct.MoTa</p>
+            }
+
+            @if (!ct.DangDienRa)
+            {
+                <div class="alert alert-secondary mb-0">Cuộc thi hiện không mở.</div>
+            }
+            else if (Model.SoCauTrongNganHang == 0)
+            {
+                <div class="alert alert-warning mb-0">Cuộc thi đang được chuẩn bị câu hỏi.</div>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="TaiKhoan" asp-action="DangNhap" asp-route-returnUrl="@Url.Action("ChiTiet", new { id = ct.MaCuocThi })" class="btn btn-kg"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập để dự thi</a>
+            }
+            else if (soLuotDaDung >= ct.SoLanThiToiDa && Model.LuotThiCuaToi.All(l => l.DaNop))
+            {
+                <div class="alert alert-info mb-0">Bạn đã sử dụng hết @ct.SoLanThiToiDa lượt thi.</div>
+            }
+            else
+            {
+                <form asp-action="BatDau" asp-route-id="@ct.MaCuocThi" method="post" data-xac-nhan="Thời gian sẽ được tính ngay khi bắt đầu. Bạn đã sẵn sàng?">
+                    <button type="submit" class="btn btn-kg btn-lg"><i class="bi bi-play-fill"></i> Bắt đầu làm bài</button>
+                    <span class="ms-2 small text-secondary">Bạn đã thi @soLuotDaDung/@ct.SoLanThiToiDa lượt</span>
+                </form>
+            }
+        </div>
+
+        @if (Model.LuotThiCuaToi.Any())
+        {
+            <div class="bg-white border rounded-3 p-4 mt-4">
+                <h2 class="h6 fw-bold text-kg">Các lượt thi của bạn</h2>
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>#</th><th>Bắt đầu</th><th>Kết quả</th><th></th></tr></thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.LuotThiCuaToi.Count; i++)
+                        {
+                            var l = Model.LuotThiCuaToi[i];
+                            <tr>
+                                <td>@(Model.LuotThiCuaToi.Count - i)</td>
+                                <td>@l.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@(l.DaNop ? $"{l.SoCauDung}/{l.TongSoCau} câu – {l.Diem:0.##} điểm" : "Đang làm")</td>
+                                <td class="text-end">
+                                    @if (l.DaNop)
+                                    {
+                                        <a asp-action="KetQua" asp-route-id="@l.MaLuotThi">Xem lại</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="LamBai" asp-route-id="@l.MaLuotThi">Tiếp tục</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <div class="bg-white border rounded-3 p-4">
+            <h2 class="h5 font-serif text-kg"><i class="bi bi-award"></i> Bảng xếp hạng</h2>
+            @if (!Model.BangXepHang.Any())
+            {
+                <p class="text-secondary small mb-0">Chưa có thí sinh nộp bài.</p>
+            }
+            else
+            {
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Hạng</th><th>Thí sinh</th><th class="text-end">Điểm</th><th class="text-end">Thời gian</th></tr></thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.BangXepHang.Count; i++)
+                        {
+                            var x = Model.BangXepHang[i];
+                            <tr>
+                                <td>@if (i < 3) { <i class="bi bi-trophy-fill @(i == 0 ? "text-warning" : i == 1 ? "text-secondary" : "text-danger")"></i> } else { <text>@(i + 1)</text> }</td>
+                                <td><div class="fw-semibold">@x.HoTen</div><div class="kg-meta">@x.DonVi</div></td>
+                                <td class="text-end fw-bold">@x.DiemCaoNhat.ToString("0.##")</td>
+                                <td class="text-end small">@(TimeSpan.FromSeconds(x.ThoiGianNhanhNhat).ToString("mm\\:ss"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

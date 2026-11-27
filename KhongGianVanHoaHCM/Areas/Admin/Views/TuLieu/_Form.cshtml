@@ -1,0 +1,66 @@
+@model TuLieu
+<div asp-validation-summary="All" class="text-danger small"></div>
+<input type="hidden" asp-for="MaTuLieu" />
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <label asp-for="TenTuLieu" class="form-label fw-semibold"></label>
+            <input asp-for="TenTuLieu" class="form-control" />
+            <span asp-validation-for="TenTuLieu" class="text-danger small"></span>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="TacGia" class="form-label fw-semibold"></label>
+                <input asp-for="TacGia" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="NhaXuatBan" class="form-label fw-semibold"></label>
+                <input asp-for="NhaXuatBan" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Loai" class="form-label fw-semibold"></label>
+                <select asp-for="Loai" class="form-select" asp-items="Html.GetEnumSelectList<LoaiTuLieu>()"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="NamXuatBan" class="form-label fw-semibold"></label>
+                <input asp-for="NamXuatBan" class="form-control" />
+                <span asp-validation-for="NamXuatBan" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label fw-semibold"></label>
+            <textarea asp-for="MoTa" class="form-control" rows="5"></textarea>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="mb-3">
+            <label class="form-label fw-semibold" for="fileAnh">Ảnh bìa</label>
+            @if (!string.IsNullOrEmpty(Model.AnhBia))
+            {
+                <img src="@Model.AnhBia" class="img-fluid rounded mb-2" style="max-height:200px" alt="" />
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="xoaAnh" value="true" id="xoaAnh" />
+                    <label class="form-check-label small" for="xoaAnh">Xóa ảnh bìa hiện tại</label>
+                </div>
+            }
+            <input type="file" name="fileAnh" id="fileAnh" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" />
+            <div class="form-text">Bỏ trống để dùng bìa tự tạo.</div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold" for="filePdf">Tệp PDF (bản điện tử)</label>
+            @if (!string.IsNullOrEmpty(Model.TepPdf))
+            {
+                <div class="small mb-1"><i class="bi bi-file-earmark-pdf text-danger"></i> Đã có tệp PDF.
+                    <a asp-area="" asp-controller="TuSach" asp-action="Doc" asp-route-id="@Model.MaTuLieu" target="_blank">Xem</a></div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="xoaPdf" value="true" id="xoaPdf" />
+                    <label class="form-check-label small" for="xoaPdf">Xóa tệp PDF hiện tại</label>
+                </div>
+            }
+            <input type="file" name="filePdf" id="filePdf" class="form-control" accept=".pdf,application/pdf" />
+            <div class="form-text">Tối đa 50 MB. Tệp được lưu ngoài thư mục công khai, chỉ thành viên đăng nhập mới đọc được.</div>
+        </div>
+        <button type="submit" class="btn btn-kg w-100"><i class="bi bi-save"></i> Lưu tư liệu</button>
+        <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Hủy</a>
+    </div>
+</div>
